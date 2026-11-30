@@ -1,0 +1,6 @@
+node_modules/
+*.log
+.DS_Store
+# evals/fixtures/ = 样例仓库模板（受跟踪，随项目交接，含还原说明）
+# evals/repos/   = 样例仓库实例（不入跟踪：从模板复制 + 独立 git，供 Lcode 操作）
+evals/repos/
