@@ -13,7 +13,7 @@
 
 ## 进度记录
 
-- **2026-11-30 git bootstrap**：本地 `init -b main`（原目录 `.git` 已不存在，重建——初始环境元数据与实际不符，无数据丢失）；协作规范落 `docs/adr/0003-git-workflow.md` 并写入 AGENTS.md 硬规则 6；远端绑定 `github.com/LiuPeilun/Lcode`；推送结果见下一条回填
+- **2026-11-30 git bootstrap**：本地 `init -b main`（原目录 `.git` 已不存在，重建——初始环境元数据与实际不符，无数据丢失）；协作规范落 `docs/adr/0003-git-workflow.md` 并写入 AGENTS.md 硬规则 6；远端绑定 `github.com/LiuPeilun/Lcode`；**推送成功**：`main@533f8ef` + tag `bootstrap`（远端为空仓库，首推即建分支）。补 `.gitattributes` 统一 LF——跨平台克隆字节一致，服务于 fixture 字节级实验
 - **2026-11-30 留痕体系 v2**：采纳核验三建议——fixture 改为「模板（受跟踪）/ 实例（不入跟踪）」两目录约定（ADR-0002，还原说明随模板入档、单向流）；台账顶部改为可执行交接单（固定字段：最后完成单元 / 验证与结果 / 下一单元及验收条件 / 已确认与待用户决定）；留痕按单元 / 模块 / 架构三级分粒度。接手演练标准升级：干净克隆须能还原 fixture 并跑出相同基线结果
 - **2026-11-30 开发范式确立**：建立 AGENTS.md / PROGRESS.md / docs/design/ 留痕体系——目标：任何 AI 工具仅凭仓库本身即可接手，不依赖对话历史；CLAUDE.md 为指向 AGENTS.md 的兼容指针。本条为本体系首条记录
 - **2026-11-30 开发模式修正**：用户否决整仓代写样例代码（违背学习目标）；确立细粒度教学式协议（一次一个函数 + 三段讲解 + 停点等确认）；代写的 `evals/repos/md-search` 已删除；规则已入档 AGENTS.md 硬规则
