@@ -1,0 +1,6 @@
+{
+  "model": "qwen3.8-27b",
+  "messages": [{"role": "user", "content": "用一句话介绍你自己"}],
+  "chat_template_kwargs": {"enable_thinking": false},
+  "stream": true
+}

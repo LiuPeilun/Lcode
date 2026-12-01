@@ -1,0 +1,22 @@
+{
+  "model": "qwen3.8-27b",
+  "messages": [{"role": "user", "content": "请搜索当前目录下所有包含 todo 的 markdown 文件"}],
+  "tools": [{
+    "type": "function",
+    "function": {
+      "name": "search",
+      "description": "在文件中搜索文本模式",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {"type": "string", "description": "要搜索的文本"},
+          "path": {"type": "string", "description": "搜索的目录路径"}
+        },
+        "required": ["pattern"]
+      }
+    }
+  }],
+  "tool_choice": "auto",
+  "chat_template_kwargs": {"enable_thinking": false},
+  "stream": true
+}
