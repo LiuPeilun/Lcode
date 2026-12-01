@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.8-27b",
+  "messages": [
+    {"role": "user", "content": "请搜索当前目录下所有包含 todo 的 markdown 文件"},
+    {"role": "assistant", "content": "", "tool_calls": [{"id": "call_7a4b27376014449cbafdff30", "type": "function", "function": {"name": "search", "arguments": "{\"pattern\": \"todo\", \"path\": \".\"}"}}]},
+    {"role": "tool", "tool_call_id": "call_7a4b27376014449cbafdff30", "content": "notes.md:3: a lowercase todo line\nreadme.md:7: TODO: write usage docs\n\n共 2 个匹配"}
+  ],
+  "tools": [{
+    "type": "function",
+    "function": {
+      "name": "search",
+      "description": "在文件中搜索文本模式",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pattern": {"type": "string", "description": "要搜索的文本"},
+          "path": {"type": "string", "description": "搜索的目录路径"}
+        },
+        "required": ["pattern"]
+      }
+    }
+  }],
+  "tool_choice": "auto",
+  "chat_template_kwargs": {"enable_thinking": false},
+  "stream": true
+}
