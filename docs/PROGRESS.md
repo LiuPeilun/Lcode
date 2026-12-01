@@ -5,13 +5,16 @@
 ## 当前状态（交接单）
 
 - **阶段**：闭环一 · 样例仓库（fixture）
-- **最后完成单元**：git bootstrap——`init -b main`、首提交（含 ADR-0003 git 协作规范）、tag `bootstrap`、绑定 origin（github.com/LiuPeilun/Lcode）并推送 main；推送结果回填于进度记录
-- **下一单元**：fixture 设计决策 #1——确定 `--ignore` 匹配语义。**完成标志**：选定语义 + 两个边界例子写入 design 笔记。**当前状态**：等待用户决定，尚未实现
-- **已确认决定**：四条闭环主线与 D1–D10（PLAN v1.0.3 冻结）；细粒度教学式开发协议；fixtures / repos 两目录约定（ADR-0002）；git 协作规范 GitHub Flow 变体（ADR-0003）
-- **待用户决定**：fixture 六项设计决策（`--ignore` 语义 / 遍历方式 / 不可读目录处理 / 输出与退出码 / 基线测试固定集 / CRLF 处理）；GitHub 网页为 main 设分支保护（Settings → Branches → Add rule：require PR before merging，单人项目允许自合并）
-- **方案版本**：PLAN.md v1.0.3（冻结）
+- **最后完成单元**：git 协作规范改为「本地审核 + 用户确认后直推」（ADR-0003 修订，用户已关闭 GitHub 的 PR 规则）——纯文档变更，`git diff --check` 通过
+- **下一单元**：fixture 设计决策 #1——确定 `--ignore` 匹配语义。**完成标志**：选定语义 + 两个边界例子写入 design 笔记。**当前状态**：三方案已向用户讲解（A 路径段匹配 / B 前缀 / C glob，推荐 A），等待用户拍板，尚未实现
+- **已确认决定**：四条闭环主线与 D1–D10（PLAN 冻结）；细粒度教学式开发协议；fixtures / repos 两目录约定（ADR-0002）；git 协作规范：分支 + 本地审核 + 用户确认直推（ADR-0003 修订版）；**ADR-0004 长期方向已由用户确认**——审批契约与验收范围待用户确认后改「已接受」；模型供应商：qwen3.8-27b 网关（OpenAI 兼容，三项能力探测通过，见 `notes/provider-qwen-gateway.md`）；日常开发用真模型 + 失败场景用剧本替身
+- **待用户决定**：① ADR-0004 收紧口径确认；② fixture 设计决策 #1（`--ignore` 语义 A/B/C）；③ #2–#6（遍历方式 / 不可读目录处理 / 输出与退出码 / 基线测试固定集 / CRLF 处理）；④ 微信接入形态（个人微信 / 企业微信 / 公众号）——闭环四接入前明确即可
+- **方案版本**：PLAN.md v1.0.3 + ADR-0004 补充（D11/D12，待确认）
 
 ## 进度记录
+
+- **2026-12-01 git 协作规范修订——取消 PR 流程**：单人仓库中作者无法批准自己的 PR（GitHub 明确禁止），"Require a pull request before merging" 永远无法满足。改为：工作单元开功能分支 → 本地审核 → **用户在对话中明确确认** → `merge --no-ff` 合入 main → 推送。用户已关闭 GitHub 的 PR 规则（保留禁止 force push / 删除）。PR 的评审留痕职能由每步确认、台账、diff 讲解承担。ADR-0003 改写，AGENTS.md 规则 6 同步。GitHub 上两个已开 PR（#1 ADR-0004、#2 探测笔记）不再使用，改由本地合并
+- **2026-12-01 模型网关能力探测**：对 qwen3.8-27b 实测三项——文本流式 ✅、工具调用 ✅（首次 400，服务端缺启动参数，用户重启后通过）、结果回填多轮 ✅。记录流式工具调用的真实分片与解析规则（参数增量按 index 累积、收齐后解析、`finish_reason:"tool_calls"` 为调度前提）；发现文档与实测不符（35B 模型未部署）。笔记 `notes/provider-qwen-gateway.md`，请求体样本 `notes/probe/`。Base URL 不入库，经环境变量注入。用户决定：日常开发用真模型，失败场景（断流、交错参数）用剧本替身
 
 - **2026-11-30 git bootstrap**：本地 `init -b main`（原目录 `.git` 已不存在，重建——初始环境元数据与实际不符，无数据丢失）；协作规范落 `docs/adr/0003-git-workflow.md` 并写入 AGENTS.md 硬规则 6；远端绑定 `github.com/LiuPeilun/Lcode`；**推送成功**：`main@533f8ef` + tag `bootstrap`（远端为空仓库，首推即建分支）。补 `.gitattributes` 统一 LF——跨平台克隆字节一致，服务于 fixture 字节级实验
 - **2026-11-30 留痕体系 v2**：采纳核验三建议——fixture 改为「模板（受跟踪）/ 实例（不入跟踪）」两目录约定（ADR-0002，还原说明随模板入档、单向流）；台账顶部改为可执行交接单（固定字段：最后完成单元 / 验证与结果 / 下一单元及验收条件 / 已确认与待用户决定）；留痕按单元 / 模块 / 架构三级分粒度。接手演练标准升级：干净克隆须能还原 fixture 并跑出相同基线结果

@@ -13,7 +13,6 @@ Lcode：一个类 Claude Code 的 coding agent CLI，TypeScript + Node.js，Wind
 2. 读 `docs/PROGRESS.md` 顶部「当前状态」块；
 3. 按需深读 PLAN / design 笔记 / ADR / FAILURE-SCENARIOS；
 4. **先向用户复述「当前状态 + 下一步」，确认后再动手。**
-
 ## 硬规则（违反即错误）
 
 1. **细粒度教学式开发**：一次只写一个函数 / 小文件；每步停下讲三件事——做什么 / 在架构中的位置 / 为什么（取舍与业界对比）；等用户确认理解后才继续。
@@ -26,7 +25,7 @@ Lcode：一个类 Claude Code 的 coding agent CLI，TypeScript + Node.js，Wind
    - **架构级**：影响架构 / 权限 / 后续兼容性的决定写 ADR；
    - 进度历史只记值得回看的节点（选定语义、通过验收、发现原设计失效）；
    - 预测实验登记 `docs/FAILURE-SCENARIOS.md` 并回填实际结果。
-6. **git 协作纪律**（ADR-0003）：`main` 只经 PR 合入（bootstrap 例外见 ADR）；分支粒度 = 可验收工作单元（`feat|docs|fix/<主题>`），教学步 = 分支内 commit（Conventional Commits）；合并用 `--no-ff`；禁止 force push `main`；每个工作单元结束推送分支。
+6. **git 协作纪律**（ADR-0003，2026-12-01 修订——不再使用 PR）：按工作单元开功能分支（`feat|docs|fix/<主题>`），教学步 = 分支内 commit（Conventional Commits）；工作单元完成后**本地审核 → 用户在对话中明确确认 → `merge --no-ff` 合入 main → 推送**。**任何推送到 main 的操作前必须有用户本人明确确认**；禁止 force push `main`。单人仓库作者无法自批 PR，取消理由见 ADR-0003。
 
 ## 文件地图
 
